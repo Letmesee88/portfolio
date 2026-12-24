@@ -99,6 +99,8 @@ nav a[aria-current]::after {
 .wide [data-id="a07"] { aspect-ratio: 16 / 9; }
 .wide [data-id="i26"] img { width: 120%; height: 120%; }
 .delivery { grid-template-columns: 848fr 709fr; }
+.cloud, .mail { grid-template-columns: 2fr 3fr; }
+[data-id="a12"] { aspect-ratio: 3 / 2; }
 [data-id="a04"] { aspect-ratio: 848 / 390; }
 [data-id="a03"] { aspect-ratio: 640 / 352; }
 .row:not(.wide) [data-id="a07"] video { width: 148%; height: 84%; }
@@ -114,7 +116,7 @@ nav a[aria-current]::after {
 .phones .work { aspect-ratio: 1 / 2.16; }
 .phones .work > * { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 6% / 3%; }
 .phones:has([data-id="c13"]) .work { aspect-ratio: 1 / 1.9; }
-.banners { grid-template-columns: 1.55fr 1fr; gap: 6% 4%; }
+.banners { display: grid; grid-template-columns: 1.55fr 1fr; gap: 6% 4%; }
 .banners .work { aspect-ratio: 2.1; }
 .banners [data-id="c10"] { grid-column: 2; grid-row: 1 / 3; aspect-ratio: 343 / 504; }
 
@@ -158,7 +160,7 @@ dialog svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke
 @media (hover: hover) {
   header a:hover, .links a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
   nav a:hover { color: #000; }
-  .row:not(.phones, .banners, .delivery, .wide) .work:hover > * { transform: scale(1.035); }
+  .row:not(.phones, .mail, .cloud, .delivery, .wide) .work:hover > * { transform: scale(1.035); }
   h2 a:hover svg { transform: translate(6%, -6%); }
   dialog button:hover { background: #eee; }
 }
@@ -177,7 +179,7 @@ dialog svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke
   h1 br { display: none; }
   .experience { font-size: 15px; }
   nav { font-size: clamp(15px, 4.2vw, 18px); gap: 6px 5vw; margin-bottom: 20px; }
-  .row:not(.phones, .banners) { grid-template-columns: 1fr; }
+  .row:not(.phones) { grid-template-columns: 1fr; }
   .phones { padding: 6% 4%; gap: 3%; }
   .banners { padding: 6% 4%; }
   .links { flex-direction: column; align-items: flex-start; margin-top: 32px; }

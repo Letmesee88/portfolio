@@ -10,6 +10,8 @@ const works = {
   a08: ['Изометрические колонны из синих кубов'],
   a09: ['Кошелёк с картой Про'],
   a10: ['Палетка теней превращается в карманное зеркало'],
+  a11: ['Облако Mail — очистка памяти телефона'],
+  a12: ['Облако Mail — тающее мороженое «1 ТБ»'],
   c01: ['Письмо о возможностях Почты в тёмной теме'],
   c02: ['Порядок в файлах Облака'],
   c03: ['Перенос файлов в Облако'],
@@ -24,6 +26,8 @@ const works = {
   c12: ['Мгновенные уведомления Почты'],
   c13: ['Письмо об автоплатеже в Облаке'],
   c14: ['Письмо о дополнительном терабайте в Облаке'],
+  c15: ['Баннер Яндекс Банка об оплате кредита картой Яндекс Пэй'],
+  c16: ['Mail Space — дополнительный терабайт бесплатно на год'],
   i01: ['Чёрный кошелёк с розовыми картами', '#f4eff9', 76],
   i02: ['Надувной фламинго в огне', '#ffedec', 80],
   i03: ['Платёжный терминал', '#eef0f1', 82],
@@ -59,15 +63,17 @@ const rows = [
   ['c06'],
   ['i15', 'i16'],
   ['a10', 'i27'],
+  ['c15'],
   ['c02', 'c03', 'c05'],
   ['a04', 'a03'],
   ['i17', 'i11'], ['i12', 'i13'], ['a01', 'i01'],
   ['a02', 'a06', 'a09'],
   ['i06', 'i03'], ['i23', 'i14'],
-  ['c08', 'c09', 'c10'],
+  ['c16', 'c08', 'c09', 'c10'],
   ['i07', 'i10'], ['i19', 'i18'], ['a07', 'i24'],
   ['i09'],
   ['c07', 'c01', 'c11'],
+  ['a11', 'a12'],
   ['i04', 'i05'], ['i21', 'i08'],
   ['c04'],
   ['i20', 'i22'],
@@ -79,7 +85,7 @@ const rows = [
 const layouts = {
   all: rows,
   animation: [
-    ['a05', 'a08'], ['a10', 'a01'], ['a04', 'a03'],
+    ['a05', 'a08'], ['a11', 'a12'], ['a10', 'a01'], ['a04', 'a03'],
     ['a02', 'a06', 'a09'], ['a07'],
   ],
   '3d': [
@@ -180,8 +186,17 @@ function render() {
     const row = document.createElement('div');
     row.className = 'row';
     if (ids.length === 1) row.classList.add('wide');
-    if (ids.length === 3) row.classList.add(ids[0] === 'c08' ? 'banners' : 'phones');
+    if (ids[0] === 'c16') {
+      row.classList.add('mail');
+      const banners = document.createElement('div');
+      banners.className = 'banners';
+      banners.append(...ids.slice(1).map(tile));
+      row.append(tile(ids[0]), banners);
+      return row;
+    }
+    if (ids.length === 3) row.classList.add('phones');
     if (ids[0] === 'a04') row.classList.add('delivery');
+    if (ids[0] === 'a11') row.classList.add('cloud');
     row.append(...ids.map(tile));
     return row;
   }));
