@@ -104,6 +104,15 @@ nav a[aria-current]::after {
 [data-id="a04"] { aspect-ratio: 848 / 390; }
 [data-id="a03"] { aspect-ratio: 640 / 352; }
 .row:not(.wide) [data-id="a07"] video { width: 148%; height: 84%; }
+/* У сферы почти белый фон уже в самом ролике. */
+[data-id="a07"], .stage:has(.sphere) {
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #f8faff 10%, #e6ecf9 78%);
+}
+video.sphere {
+  filter: brightness(1.025);
+  mix-blend-mode: multiply;
+}
 
 .phones, .banners {
   background: #f4f4f5;

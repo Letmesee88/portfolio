@@ -133,6 +133,7 @@ function media(id, full = false) {
   const path = 'media/' + id;
   if (id.startsWith('a')) {
     const video = document.createElement('video');
+    if (id === 'a07') video.className = 'sphere';
     video.muted = video.defaultMuted = video.loop = video.playsInline = true;
     video.preload = 'none';
     video.poster = path + '.webp';
